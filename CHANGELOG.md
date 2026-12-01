@@ -7,6 +7,11 @@ are upstream StackRox's: each release ships that StackRox version.
 
 ## [Unreleased]
 
+
+### Fixed
+
+- `.sdlc/bin/sdlc` is sdlc's current bootstrap again: cosign comes from Red Hat's hardened image on registry.access.redhat.com, never ghcr.io (a2130).
+
 ## [5.0.0] - 2026-11-12
 
 ### Added
