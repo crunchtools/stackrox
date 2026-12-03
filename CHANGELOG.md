@@ -7,6 +7,10 @@ are upstream StackRox's: each release ships that StackRox version.
 
 ## [Unreleased]
 
+### Changed
+
+- ci.yml's `gate` job gains `id-token: write`, so sdlc's scott-rules check can ask the Ashigaru Desk whether Scott approved a fenced rule change (a2271).
+
 
 ### Fixed
 
