@@ -45,6 +45,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: sdlc-logs-ci, path: .git/sdlc/logs-ci, include-hidden-files: true, if-no-files-found: ignore, retention-days: 14 }
+      - name: Show the end of the build log
+        if: failure()
+        run: for f in .git/sdlc/logs-ci/*container-build*.log; do [ -f "$f" ] && { echo "== $f"; sudo tail -n 80 "$f"; }; done; true
   ai:  # model keys and a read token, never an App key; hands its result on in four chunks of at most 112,500 bytes
     if: github.event_name == 'issues' || github.event_name == 'pull_request_target'
     runs-on: &secret ${{ (github.event_name == 'issues' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association) || github.event_name != 'issues' && (github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name == github.repository)) && vars.UNCACHED_RUNNER_LABEL == 'crunchtools-uncached' && 'crunchtools-uncached' || 'ubuntu-latest' }}
